@@ -1,0 +1,33 @@
+name: Build NOMM prerelease
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.0'
+          cache: false
+      - name: Test companion
+        shell: pwsh
+        working-directory: companion
+        run: go test ./...
+      - name: Build Windows bundle
+        shell: pwsh
+        run: ./build.ps1
+      - name: Publish prerelease
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $package = 'dist/Overlord-AWACS-v0.2.2-Windows.zip'
+          if (-not (Test-Path -LiteralPath $package)) { throw 'Expected release package is missing' }
+          gh release create v0.1.0 "$package" --repo "$env:GITHUB_REPOSITORY" --target "$env:GITHUB_SHA" --prerelease --title "Overlord AWACS beta | companion 0.2.2" --notes "Windows x64 bundle for Nuclear Option. Includes the unchanged Radar Data Export BepInEx plugin 0.1.0 (MIT, Ratcliff Defense Systems) and Overlord AWACS companion 0.2.2. Plugin loads on Nuclear Option 0.34.6; this is a beta. Audio starts enabled. Install with BepInEx 5 and launch Overlord-AWACS.exe manually. AI-assisted; source and credits are in the repository."
+          if ($LASTEXITCODE -ne 0) { throw 'Release creation failed' }
