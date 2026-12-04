@@ -4,6 +4,10 @@ A local second-screen panel with English BRAA callouts for **detected aircraft i
 
 ## Install on Windows
 
+**[Download the Windows x64 beta ZIP](https://github.com/maxpanpater-lang/overlord-awacs/releases/download/v0.1.0/Overlord-AWACS-v0.2.2-Windows.zip)**
+
+Use the named Windows ZIP above. GitHub's **Code → Download ZIP** and the **Source code (zip)** entry on the release page contain source files only, not the companion executable.
+
 1. Install BepInEx 5 (Mono) for Nuclear Option. If Radar Data Export is already installed, keep **only one copy** of its DLL. Leave its localhost binding and map visibility enabled.
 2. Extract the release ZIP into the Nuclear Option game folder so that `BepInEx/plugins/OverlordAWACS/RadarDataExportMod.dll` is present.
 3. Double-click `BepInEx/plugins/OverlordAWACS/Overlord-AWACS.exe`. The app opens a local panel (an app window with Microsoft Edge if installed, otherwise your default browser). No command window, account, administrator privileges or Python required.
