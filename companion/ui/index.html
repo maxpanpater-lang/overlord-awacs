@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Overlord · AWACS</title><link rel="stylesheet" href="ui.css"><script defer src="ui.js"></script></head>
+<body><main>
+<header><div><div class="eyebrow">NUCLEAR OPTION / COMPANION</div><h1>OVERLORD<span>AWACS</span></h1></div><div class="status" id="status" role="status">Checking connection</div></header>
+<section class="hero" aria-labelledby="latest-title"><div class="hero-info">
+<div class="eyebrow" id="latest-title">LATEST CALLOUT <span id="kind"></span></div>
+<p class="callout" id="callout" aria-live="polite">No aircraft contacts yet</p>
+<p class="hint" id="subtitle">Enter a flight to receive tracks.</p>
+<div class="metrics"><div><small>BEARING</small><strong id="bearing">—</strong></div><div><small>RANGE</small><strong id="distance">—</strong></div><div><small>ALTITUDE</small><strong id="altitude">—</strong></div><div><small>ASPECT</small><strong id="aspect">—</strong></div></div></div>
+<div class="scope" aria-hidden="true"><div class="dial"><i id="needle"></i><b>N</b></div></div>
+</section>
+<div class="grid">
+<section class="card"><h2>Radio</h2><p class="hint" id="voice-help">Live audio is enabled at startup.</p>
+<div class="actions"><button id="audio" aria-pressed="true">Mute audio</button><button class="secondary" id="demo">Demo callout</button></div>
+<label for="range">Callout range <output id="range-out">55 NM</output></label><input id="range" type="range" min="10" max="100" step="1" value="55">
+<label for="volume">Volume <output id="volume-out">80 %</output></label><input id="volume" type="range" min="0" max="100" value="80">
+</section>
+<section class="card history"><h2>Recent callouts</h2><ol id="history"><li class="hint">No live callouts.</li></ol></section>
+</div>
+<footer><span id="feed">Local game radar feed</span><button class="secondary" id="stop">Exit companion</button></footer>
+</main></body></html>
